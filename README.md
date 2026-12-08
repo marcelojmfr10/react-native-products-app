@@ -1,50 +1,61 @@
-# Welcome to your Expo app 👋
+# 11-products-app
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+App de productos con autenticación, cámara y edición contra API Teslo.
 
-## Get started
+## Stack
 
-1. Install dependencies
+- React 19.1.0
+- React Native 0.81.5
+- Expo 54.0.36
+- TypeScript 5.9.2
+- Zustand 5.0.15
+- TanStack Query 5.104.0
+- Expo Router 6.0.24
+- Axios 1.20.0
+- Formik 2.4.9
 
-   ```bash
-   npm install
-   ```
+## Arquitectura
 
-2. Start the app
+- pantalla → hook (React Query) → action → axios; sesión en Zustand con token en SecureStore.
 
-   ```bash
-   npx expo start
-   ```
+### Estructura
 
-In the output, you'll find options to open the app in a
+| Ruta | Contenido |
+|---|---|
+| `app/` | auth, (products-app), camera |
+| `core/` | api, actions, interfaces |
+| `presentation/` | auth, products, theme, store |
+| `helpers/adapters/` | SecureStore |
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Puesta en marcha
 
 ```bash
-npm run reset-project
+pnpm install
+cp .env.template .env   # completar valores
+pnpm start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### Variables de entorno
 
-## Learn more
+Definidas a partir de `.env.template`:
 
-To learn more about developing your project with Expo, look at the following resources:
+- `EXPO_PUBLIC_STAGE`
+- `EXPO_PUBLIC_API_URL`
+- `EXPO_PUBLIC_API_URL_IOS`
+- `EXPO_PUBLIC_API_URL_ANDROID`
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Scripts
 
-## Join the community
+| Comando | Ejecuta |
+|---|---|
+| `pnpm start` | `expo start` |
+| `pnpm run reset-project` | `node ./scripts/reset-project.js` |
+| `pnpm run android` | `expo start --android` |
+| `pnpm run ios` | `expo start --ios` |
+| `pnpm run web` | `expo start --web` |
+| `pnpm run lint` | `expo lint` |
 
-Join our community of developers creating universal apps.
+## Notas
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- URLs distintas para iOS y Android en `.env`.
+- Backend `Nest/04-teslo-shop`.
